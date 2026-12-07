@@ -1,9 +1,39 @@
 [
   {
-    "title": "Home Care Services Available Now",
+    "category": "New service",
+    "title": "Home Care Services",
+    "description": "Healthcare and support in the comfort of your home.",
+    "image": "assets/DiaRon_Home_Care_Red_Online.jpg",
+    "poster": true,
     "links": [
-      { "label": "View services", "href": "#home-care" },
-      { "label": "Book home care", "href": "tel:+918787307435" }
+      {
+        "label": "View home care",
+        "href": "#home-care"
+      }
+    ]
+  },
+  {
+    "category": "Community outreach",
+    "title": "Free Medical Camp Highlights",
+    "description": "See our team serving the local community.",
+    "image": "assets/camps/community-attendance-small.webp",
+    "links": [
+      {
+        "label": "See camp photos",
+        "href": "#outreach"
+      }
+    ]
+  },
+  {
+    "category": "Clinic services",
+    "title": "Medical & Dental Care",
+    "description": "Explore our departments and book an appointment.",
+    "image": "assets/clinic-dental.webp",
+    "links": [
+      {
+        "label": "Explore services",
+        "href": "#services"
+      }
     ]
   }
 ]
