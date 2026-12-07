@@ -16,8 +16,8 @@
     {
       "slug": "dental",
       "title": "Dental care",
-      "photo": "assets/clinic-dental.webp",
-      "alt": "A dental appointment at DiaRon Healthcare",
+      "photo": "assets/camps/dental-care-small.webp",
+      "alt": "DiaRon dental team providing treatment to a patient",
       "desc": "Oral health check-ups and dental treatment planning.",
       "label": "Oral health and dental consultations",
       "details": [
@@ -29,8 +29,8 @@
     {
       "slug": "orthopaedics",
       "title": "Orthopaedics",
-      "photo": "assets/services/orthopaedics-illustration.svg",
-      "alt": "Illustration of knee joint and mobility care",
+      "photo": "assets/services/orthopaedics-photo.webp",
+      "alt": "Illustrative image of a clinician examining a patient's knee",
       "desc": "Consultations for bone, joint, back and mobility concerns.",
       "label": "Bone, joint and mobility care",
       "details": [
@@ -42,8 +42,8 @@
     {
       "slug": "home-care",
       "title": "Home care",
-      "photo": "assets/services/home-care-illustration.svg",
-      "alt": "Illustration of a home with a medical cross and a heart",
+      "photo": "assets/services/home-care-photo.webp",
+      "alt": "Illustrative image of a nurse checking an elderly woman's blood pressure at home",
       "desc": "Nursing, physiotherapy and other support at home.",
       "label": "Healthcare support at home",
       "message": "I would like to enquire about home care services."
