@@ -12,6 +12,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    #home-care{scroll-margin-top:90px;background:#f5faff}
+    .homecare-layout{display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px}
+    .homecare-copy{flex:1 1 480px;min-width:0}
+    .homecare-title{color:#b91c1c}
+    .homecare-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:24px 0}
+    .homecare-service{padding:18px;background:#fff;border:1px solid #dbe8f4;border-radius:16px}
+    .homecare-service h3{font-size:1.05rem;margin:0 0 6px;color:#073d87}
+    .homecare-service p{margin:0;color:#60728a;font-size:.95rem}
+    .homecare-poster{flex:0 1 440px;min-width:0;margin:0}
+    .homecare-poster img{width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow)}
+    .homecare-poster[hidden]{display:none}
+    .homecare-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .homecare-note{font-size:.9rem;color:#60728a}
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,6 +55,7 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="#services">Services</a>
+      <a href="#home-care">Home Care</a>
       <a href="#schedule">OPD Schedule</a>
       <a href="#gallery">Clinic</a>
       <a href="#contact">Contact</a>
@@ -56,6 +72,7 @@
         <h1>Healthcare that feels <span>close to home.</span></h1>
         <p class="lead">Medicine, orthopaedic and dental care for individuals and families — with clear OPD timings and a clinic you can reach easily.</p>
         <div class="hero-actions">
+          <a class="button button-ghost" href="#home-care">Home Care Services</a>
           <a class="button" href="tel:+917629025611">Call +91 76290 25611</a>
           <a class="button button-ghost" target="_blank" rel="noopener" href="https://maps.app.goo.gl/t2eY4sTrG6dgpMnv7?g_st=ic">Get directions</a>
         </div>
@@ -107,6 +124,32 @@
           <p>Dental OPD, oral health check-ups and treatment planning in a dedicated clinical setup.</p>
           <a href="#schedule">View dental OPD →</a>
         </article>
+      </div>
+    </section>
+
+    <section class="section" id="home-care" aria-labelledby="homecare-heading">
+      <div class="homecare-layout">
+        <div class="homecare-copy">
+          <div class="eyebrow dark">Available now</div>
+          <h2 class="homecare-title" id="homecare-heading">Home Care Services</h2>
+          <p class="lead">Quality healthcare and support in the comfort of your home.</p>
+          <div class="homecare-services">
+            <article class="homecare-service"><h3>Nursing Care at Home</h3><p>Wound care, injections, medication and vital monitoring.</p></article>
+            <article class="homecare-service"><h3>IV Therapy &amp; Injections</h3><p>As prescribed by your doctor.</p></article>
+            <article class="homecare-service"><h3>Sample Collection at Home</h3><p>Blood, urine and other diagnostic tests.</p></article>
+            <article class="homecare-service"><h3>Physiotherapy at Home</h3><p>Post-surgery, injury and mobility care.</p></article>
+            <article class="homecare-service"><h3>Elderly &amp; Chronic Care</h3><p>Long-term care for seniors and people with chronic conditions.</p></article>
+            <article class="homecare-service"><h3>Catheter (Indwelling) Care</h3><p>Placement and removal.</p></article>
+          </div>
+          <div class="homecare-actions">
+            <a class="button" href="tel:+918787307435">Home Care Booking: +91 87873 07435</a>
+            <a class="button button-ghost" href="https://wa.me/918787307435" target="_blank" rel="noopener">WhatsApp enquiries</a>
+          </div>
+          <p class="homecare-note">Please contact the clinic to confirm service availability and arrange your booking. Doctor home visits are not offered.</p>
+        </div>
+        <figure class="homecare-poster" hidden>
+          <img src="assets/DiaRon_Home_Care_Red_Online.jpg" alt="DiaRon Healthcare Home Care Services available now. For booking and enquiries call +91 87873 07435." width="1054" height="1492" onload="this.parentElement.hidden=false" onerror="this.parentElement.hidden=true" />
+        </figure>
       </div>
     </section>
 
