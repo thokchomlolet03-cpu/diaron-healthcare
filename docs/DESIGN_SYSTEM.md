@@ -1,0 +1,3 @@
+# DiaRon 2.0
+
+Approved direction: mobile-first digital reception desk. White/soft-blue surfaces, #073d87 brand blue, #10294a headings, #087f48 WhatsApp, #a82125 updates; 16px base system typography; 44px minimum primary touch targets; real clinic and camp photos first. Orthopaedics/home care use clearly illustrative SVG artwork until authentic consented imagery is available. No external fonts, JS libraries, tracking or new paid services. Existing logo preserved. No patient forms. Fixed WhatsApp and call, Gmail compose and standard mailto fallback on contact and footer. Map lazy-loaded. No medical claims beyond existing source.

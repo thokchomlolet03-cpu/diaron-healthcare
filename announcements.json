@@ -1,38 +1,44 @@
 [
   {
-    "title": "Home Care Services Available Now",
-    "links": [
-      {
-        "label": "Details",
-        "href": "#home-care"
-      },
-      {
-        "label": "Book home care",
-        "href": "tel:+918787307435",
-        "primary": true
-      }
-    ]
+    "id": "home-care",
+    "category": "New service",
+    "title": "Home Care Services",
+    "description": "Nursing, physiotherapy and support in the comfort of your home.",
+    "image": "/assets/services/home-care-illustration.svg",
+    "alt": "Home healthcare illustration",
+    "href": "/services/home-care/",
+    "action": "Explore home care",
+    "status": "published",
+    "priority": 100,
+    "startsAt": null,
+    "expiresAt": null
   },
   {
-    "category": "Community outreach",
-    "title": "Free Medical Camp Highlights",
-    "description": "Photos from DiaRon’s free medical camps.",
-    "links": [
-      {
-        "label": "See camp photos",
-        "href": "#outreach"
-      }
-    ]
+    "id": "medical-camp",
+    "category": "Community",
+    "title": "Care beyond our clinic",
+    "description": "See photos from DiaRon's free medical camps.",
+    "image": "/assets/camps/community-attendance-small.webp",
+    "alt": "Community members at a DiaRon free medical camp",
+    "href": "/community/",
+    "action": "See our community",
+    "status": "published",
+    "priority": 50,
+    "startsAt": null,
+    "expiresAt": null
   },
   {
-    "category": "Clinic services",
-    "title": "Medical & Dental Care",
-    "description": "Explore the clinic departments and their OPD hours.",
-    "links": [
-      {
-        "label": "Explore services",
-        "href": "#services"
-      }
-    ]
+    "id": "clinic-care",
+    "category": "Clinic information",
+    "title": "Medical & dental care",
+    "description": "Explore our departments and their OPD schedules.",
+    "image": "/assets/clinic-dental.webp",
+    "alt": "Dental care at DiaRon Healthcare",
+    "href": "/#services",
+    "action": "Find a service",
+    "status": "published",
+    "priority": 10,
+    "startsAt": null,
+    "expiresAt": null
   }
 ]

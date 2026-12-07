@@ -1,0 +1,78 @@
+{
+  "services": [
+    {
+      "slug": "medicine",
+      "title": "Medicine",
+      "photo": "assets/clinic-doctor.webp",
+      "alt": "Clinician at a consultation desk at DiaRon Healthcare",
+      "desc": "General health consultations and care for common illnesses.",
+      "label": "General health consultations",
+      "details": [
+        "Consultations for common illnesses",
+        "General health evaluation and ongoing medical guidance"
+      ],
+      "message": "I would like to enquire about a medicine consultation."
+    },
+    {
+      "slug": "dental",
+      "title": "Dental care",
+      "photo": "assets/clinic-dental.webp",
+      "alt": "A dental appointment at DiaRon Healthcare",
+      "desc": "Oral health check-ups and dental treatment planning.",
+      "label": "Oral health and dental consultations",
+      "details": [
+        "Dental OPD and oral health check-ups",
+        "Dental treatment planning"
+      ],
+      "message": "I would like to book a dental appointment."
+    },
+    {
+      "slug": "orthopaedics",
+      "title": "Orthopaedics",
+      "photo": "assets/services/orthopaedics-illustration.svg",
+      "alt": "Illustration of knee joint and mobility care",
+      "desc": "Consultations for bone, joint, back and mobility concerns.",
+      "label": "Bone, joint and mobility care",
+      "details": [
+        "Consultations for bone and joint concerns",
+        "Back, knee, shoulder and mobility-related concerns"
+      ],
+      "message": "I would like to enquire about an orthopaedic consultation."
+    },
+    {
+      "slug": "home-care",
+      "title": "Home care",
+      "photo": "assets/services/home-care-illustration.svg",
+      "alt": "Illustration of a home with a medical cross and a heart",
+      "desc": "Nursing, physiotherapy and other support at home.",
+      "label": "Healthcare support at home",
+      "message": "I would like to enquire about home care services."
+    }
+  ],
+  "homeServices": [
+    {
+      "title": "Nursing care at home",
+      "desc": "Wound care, injections, medication and vital monitoring."
+    },
+    {
+      "title": "IV therapy and injections",
+      "desc": "As prescribed by your doctor."
+    },
+    {
+      "title": "Sample collection at home",
+      "desc": "Blood, urine and other diagnostic samples."
+    },
+    {
+      "title": "Physiotherapy at home",
+      "desc": "Post-surgery, injury and mobility care."
+    },
+    {
+      "title": "Elderly and chronic care",
+      "desc": "Long-term support for seniors and people with chronic conditions."
+    },
+    {
+      "title": "Indwelling catheter care",
+      "desc": "Catheter placement and removal."
+    }
+  ]
+}

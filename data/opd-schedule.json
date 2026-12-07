@@ -1,0 +1,56 @@
+{
+  "source": "bab290fae6f9eeb78beffa7ac9b12c254aba76e6",
+  "confirmation": "Reconfirm before production",
+  "schedules": [
+    {
+      "slug": "medicine",
+      "title": "Medicine",
+      "slots": [
+        [
+          "Tue, Wed, Fri, Sat",
+          "4:00 PM onwards"
+        ],
+        [
+          "Thursday",
+          "2:00 PM onwards"
+        ],
+        [
+          "Sunday",
+          "9:00 AM onwards"
+        ]
+      ]
+    },
+    {
+      "slug": "orthopaedics",
+      "title": "Orthopaedics",
+      "slots": [
+        [
+          "Tuesday",
+          "4:00 PM onwards"
+        ],
+        [
+          "Thursday",
+          "4:00 PM onwards"
+        ]
+      ]
+    },
+    {
+      "slug": "dental",
+      "title": "Dental",
+      "slots": [
+        [
+          "Mon, Wed, Fri",
+          "2:00 PM onwards"
+        ],
+        [
+          "Tue, Thu, Sat",
+          "9:00 AM – 6:00 PM"
+        ],
+        [
+          "Sunday",
+          "8:00 AM – 12:00 PM"
+        ]
+      ]
+    }
+  ]
+}
