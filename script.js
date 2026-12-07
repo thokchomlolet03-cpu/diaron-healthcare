@@ -1,103 +1,140 @@
 document.querySelector('#year').textContent = new Date().getFullYear();
 
-const region = document.querySelector('#announcements');
-const list = region.querySelector('.announcement-list');
-const controls = region.querySelector('.featured-controls');
-const dots = region.querySelector('.featured-dots');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const announcementRegion = document.querySelector('#announcements');
+const primaryAnnouncement = announcementRegion.querySelector('.announcement-primary');
+const moreAnnouncements = announcementRegion.querySelector('.announcement-more');
+const announcementList = moreAnnouncements.querySelector('.announcement-list');
 const datePattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
-let active = 0, timer, expiryTimer, scrollTimer, paused = reduceMotion.matches, touching = false, focusWithin = false;
-let notices = [];
-const slides = () => Array.from(list.children);
-const isSafe = value => { try { return ['https:', 'http:', 'tel:', 'mailto:'].includes(new URL(value, document.baseURI).protocol); } catch { return false; } };
-function makeSlide(entry) {
-  const item = document.createElement('li');
-  item.className = 'featured-slide';
-  const picture = document.createElement('div');
-  picture.className = 'featured-image' + (entry.poster ? ' poster-thumbnail' : '');
-  if (entry.image && isSafe(entry.image)) {
-    const img = document.createElement('img');
-    img.src = entry.image;
-    img.alt = '';
-    img.decoding = 'async';
-    img.loading = 'lazy';
-    picture.append(img);
+
+function addText(parent, tag, value) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  parent.append(element);
+}
+
+function parseDate(value, fallback) {
+  if (value == null) return fallback;
+  return typeof value === 'string' && datePattern.test(value) ? Date.parse(value) : NaN;
+}
+
+function addLinks(parent, links, isPrimary) {
+  if (!Array.isArray(links)) return;
+  for (const link of links) {
+    if (typeof link?.label !== 'string' || !link.label.trim() || typeof link.href !== 'string' || !link.href.trim()) continue;
+    let url;
+    try {
+      url = new URL(link.href, document.baseURI);
+    } catch {
+      continue;
+    }
+    if (!['https:', 'http:', 'tel:', 'mailto:'].includes(url.protocol)) continue;
+    const anchor = document.createElement('a');
+    anchor.href = url.href;
+    anchor.textContent = link.label;
+    if (isPrimary && link.primary) anchor.className = 'announcement-book';
+    parent.append(anchor);
   }
-  const copy = document.createElement('div'); copy.className = 'featured-copy';
-  const tag = document.createElement('span'); tag.className = 'featured-tag'; tag.textContent = entry.category || 'Clinic notice';
-  const h = document.createElement('h3'); h.textContent = entry.title;
-  copy.append(tag, h);
-  if (entry.description) { const p = document.createElement('p'); p.textContent = entry.description; copy.append(p); }
-  for (const link of entry.links || []) {
-    if (!isSafe(link.href)) continue;
-    const a = document.createElement('a'); a.href = link.href; a.textContent = link.label + ' →'; copy.append(a); 
-  }
-  item.append(picture, copy);
-  return item;
 }
-function scheduleRotation() {
-  clearInterval(timer);
-  if (!paused && !touching && !focusWithin && !document.hidden && slides().length > 1) timer = setInterval(() => go(active + 1), 7000);
+
+function makeAnnouncement(entry, isPrimary = false) {
+  const element = document.createElement(isPrimary ? 'div' : 'li');
+  if (isPrimary) element.className = 'announcement-primary';
+  const copy = document.createElement('div');
+  copy.className = 'announcement-title';
+  if (!isPrimary && entry.category) addText(copy, 'small', entry.category);
+  addText(copy, 'strong', entry.title);
+  if (entry.description) addText(copy, 'p', entry.description);
+  element.append(copy);
+
+  const links = document.createElement('div');
+  links.className = 'announcement-links';
+  addLinks(links, entry.links, isPrimary);
+  if (links.childElementCount) element.append(links);
+  return element;
 }
-function sync() {
-  const items = slides();
-  dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current', String(i === active)));
-  items.forEach((s,i) => { s.querySelectorAll('a').forEach(a => a.tabIndex = i === active ? 0 : -1); });
-}
-function go(index, smooth=true) {
-  const items = slides();
-  if (!items.length) return;
-  active = (index + items.length) % items.length;
-  list.scrollTo({left:items[active].offsetLeft - items[0].offsetLeft,behavior:smooth&&!reduceMotion.matches?'smooth':'auto'});
-  sync();
-}
-function rebuildDots() {
-  dots.replaceChildren();
-  slides().forEach((_,i) => { const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show feature '+(i+1));b.addEventListener('click',()=>go(i));dots.append(b); });
-  controls.hidden = dots.hidden = slides().length <= 1;
-  sync();
-}
-function parseDate(value, fallback) { if (value == null) return fallback; return datePattern.test(value) ? Date.parse(value) : NaN; }
-function refreshNotices() {
-  clearTimeout(expiryTimer);
-  const now = Date.now();
-  const visible = notices.filter(n => n.start <= now && n.end > now);
-  const signature = visible.map(n=>n.id).join('|');
-  if (list.dataset.signature !== signature) {
-    list.replaceChildren(...visible.map(n=>n.element)); list.dataset.signature=signature; active=0;
-    rebuildDots();go(0,false);
-  }
-  region.hidden = !visible.length;
-  const next=Math.min(...notices.flatMap(n=>[n.start,n.end]).filter(t=>t>now&&Number.isFinite(t)));
-  if(Number.isFinite(next)) expiryTimer=setTimeout(refreshNotices,Math.min(next-now,2**31-1));
-  scheduleRotation();
-}
-const pauseButton = controls.querySelector('[data-carousel="pause"]');
-function updatePause(){pauseButton.textContent=paused?'Play':'Pause';pauseButton.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');}
-updatePause();
-controls.addEventListener('click',event=>{
-  const action=event.target.closest('button')?.dataset.carousel;
-  if(action==='prev')go(active-1);
-  if(action==='next')go(active+1);
-  if(action==='pause'){paused=!paused;updatePause();scheduleRotation();}
-});
-list.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{const items=slides();if(!items.length)return;active=Math.max(0,Math.min(items.length-1,Math.round(list.scrollLeft/list.clientWidth)));sync();},120);},{passive:true});
-region.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){touching=true;scheduleRotation();}});
-region.addEventListener('pointerleave',()=>{touching=false;scheduleRotation();});
-list.addEventListener('touchstart',()=>{touching=true;scheduleRotation();},{passive:true});
-list.addEventListener('touchend',()=>{touching=false;scheduleRotation();},{passive:true});
-list.addEventListener('touchcancel',()=>{touching=false;scheduleRotation();},{passive:true});
-region.addEventListener('focusin',()=>{focusWithin=true;scheduleRotation();});
-region.addEventListener('focusout',()=>{setTimeout(()=>{focusWithin=region.contains(document.activeElement);scheduleRotation();},0);});
-reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches){paused=true;updatePause();scheduleRotation();}});
-document.addEventListener('visibilitychange',()=>{if(notices.length)refreshNotices();scheduleRotation();});
-window.addEventListener('pageshow',()=>{if(notices.length)refreshNotices();});
+
 async function loadAnnouncements() {
-  const response=await fetch('announcements.json',{cache:'no-cache'});
-  if(!response.ok)throw new Error('Announcement data unavailable');
-  const entries=await response.json();
-  if(!Array.isArray(entries))throw new Error('Invalid announcement data');
-  notices=entries.map((entry,i)=>({id:i,start:parseDate(entry.startsAt,-Infinity),end:parseDate(entry.expiresAt,Infinity),element:makeSlide(entry)})).filter(n=>!Number.isNaN(n.start)&&!Number.isNaN(n.end)&&n.end>n.start);
-  refreshNotices();
+  const response = await fetch('announcements.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error('Announcement data unavailable.');
+  const entries = await response.json();
+  if (!Array.isArray(entries)) throw new Error('Expected an announcement list.');
+
+  const notices = entries
+    .filter(entry => typeof entry?.title === 'string' && entry.title.trim())
+    .map((entry, index) => ({
+      entry,
+      index,
+      start: parseDate(entry.startsAt, -Infinity),
+      end: parseDate(entry.expiresAt, Infinity)
+    }))
+    .filter(({ start, end }) => start < end);
+
+  let signature;
+  let timer;
+  function refreshAnnouncements() {
+    clearTimeout(timer);
+    const now = Date.now();
+    const active = notices.filter(({ start, end }) => start <= now && now < end);
+    const nextSignature = active.map(({ index }) => index).join(',');
+    if (nextSignature !== signature) {
+      const focused = document.activeElement;
+      const [first, ...other] = active;
+      const primary = first ? makeAnnouncement(first.entry, true) : null;
+      primaryAnnouncement.replaceChildren(...(primary?.children ?? []));
+      announcementList.replaceChildren(...other.map(({ entry }) => makeAnnouncement(entry)));
+      moreAnnouncements.hidden = !other.length;
+      announcementRegion.hidden = !first;
+      signature = nextSignature;
+      if (!focused.isConnected || (moreAnnouncements.hidden && moreAnnouncements.contains(focused))) {
+        (primaryAnnouncement.querySelector('a') || document.querySelector('#hero-title')).focus();
+      }
+    }
+
+    const nextChange = Math.min(...notices.flatMap(({ start, end }) => [start, end]).filter(date => date > now));
+    if (Number.isFinite(nextChange)) timer = setTimeout(refreshAnnouncements, Math.min(nextChange - now, 2 ** 31 - 1));
+  }
+
+  refreshAnnouncements();
+  document.addEventListener('visibilitychange', refreshAnnouncements);
+  window.addEventListener('pageshow', refreshAnnouncements);
 }
-loadAnnouncements().catch(error=>console.warn('Unable to load clinic announcements; showing home care feature.',error));
+
+loadAnnouncements().catch(error => console.warn('Showing the default home care announcement.', error));
+
+const viewer = document.querySelector('#photo-viewer');
+const viewerTitle = viewer.querySelector('#photo-title');
+const viewerContent = viewer.querySelector('.photo-viewer-content');
+let photoLink;
+
+if (typeof viewer.showModal === 'function') {
+  document.querySelectorAll('[data-photo]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      photoLink = link;
+      viewerTitle.textContent = link.closest('figure').querySelector('figcaption').textContent;
+
+      const status = document.createElement('p');
+      status.setAttribute('role', 'status');
+      status.textContent = 'Loading image…';
+      viewerContent.replaceChildren(status);
+      viewer.showModal();
+
+      const image = new Image();
+      image.alt = link.querySelector('img').alt;
+      image.addEventListener('load', () => status.replaceWith(image));
+      image.addEventListener('error', () => {
+        const fallback = document.createElement('a');
+        fallback.href = link.href;
+        fallback.textContent = 'Open the image directly';
+        status.replaceWith(fallback);
+      });
+      image.src = link.href;
+    });
+  });
+
+  viewer.addEventListener('close', () => {
+    viewerContent.replaceChildren();
+    photoLink?.focus({ preventScroll: true });
+  });
+}
