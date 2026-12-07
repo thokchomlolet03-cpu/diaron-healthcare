@@ -1,0 +1,5 @@
+# Content operations
+
+- Edit `announcements.json` to manage the live list. Each entry has id, category, title, description, image (site-relative path), alt, href (site-relative path), action, status (`published`/`draft`/`archived`), priority, startsAt and expiresAt. Use ISO 8601 with +05:30 timezone, or null. Important urgent updates should be a static notice, not a rotating slide.
+- Update the static home/updates fallback markup whenever changing the permanent featured notice. JS filters and rotates active published entries every eight seconds. No JS: static fallback works.
+- `data/clinic.json`, `data/services.json`, `data/opd-schedule.json` are content reference snapshots; update related HTML pages together until a build generator is introduced. OPD and contact details copied from previous main; reconfirm with clinic before launch. Do not add doctor home visits. Do not send sensitive patient data through ordinary channels. Use only consented authentic photos or clearly illustrative artwork.

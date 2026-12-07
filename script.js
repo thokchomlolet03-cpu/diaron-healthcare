@@ -1,140 +1,17 @@
-document.querySelector('#year').textContent = new Date().getFullYear();
-
-const announcementRegion = document.querySelector('#announcements');
-const primaryAnnouncement = announcementRegion.querySelector('.announcement-primary');
-const moreAnnouncements = announcementRegion.querySelector('.announcement-more');
-const announcementList = moreAnnouncements.querySelector('.announcement-list');
-const datePattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
-
-function addText(parent, tag, value) {
-  const element = document.createElement(tag);
-  element.textContent = value;
-  parent.append(element);
-}
-
-function parseDate(value, fallback) {
-  if (value == null) return fallback;
-  return typeof value === 'string' && datePattern.test(value) ? Date.parse(value) : NaN;
-}
-
-function addLinks(parent, links, isPrimary) {
-  if (!Array.isArray(links)) return;
-  for (const link of links) {
-    if (typeof link?.label !== 'string' || !link.label.trim() || typeof link.href !== 'string' || !link.href.trim()) continue;
-    let url;
-    try {
-      url = new URL(link.href, document.baseURI);
-    } catch {
-      continue;
-    }
-    if (!['https:', 'http:', 'tel:', 'mailto:'].includes(url.protocol)) continue;
-    const anchor = document.createElement('a');
-    anchor.href = url.href;
-    anchor.textContent = link.label;
-    if (isPrimary && link.primary) anchor.className = 'announcement-book';
-    parent.append(anchor);
-  }
-}
-
-function makeAnnouncement(entry, isPrimary = false) {
-  const element = document.createElement(isPrimary ? 'div' : 'li');
-  if (isPrimary) element.className = 'announcement-primary';
-  const copy = document.createElement('div');
-  copy.className = 'announcement-title';
-  if (!isPrimary && entry.category) addText(copy, 'small', entry.category);
-  addText(copy, 'strong', entry.title);
-  if (entry.description) addText(copy, 'p', entry.description);
-  element.append(copy);
-
-  const links = document.createElement('div');
-  links.className = 'announcement-links';
-  addLinks(links, entry.links, isPrimary);
-  if (links.childElementCount) element.append(links);
-  return element;
-}
-
-async function loadAnnouncements() {
-  const response = await fetch('announcements.json', { cache: 'no-cache' });
-  if (!response.ok) throw new Error('Announcement data unavailable.');
-  const entries = await response.json();
-  if (!Array.isArray(entries)) throw new Error('Expected an announcement list.');
-
-  const notices = entries
-    .filter(entry => typeof entry?.title === 'string' && entry.title.trim())
-    .map((entry, index) => ({
-      entry,
-      index,
-      start: parseDate(entry.startsAt, -Infinity),
-      end: parseDate(entry.expiresAt, Infinity)
-    }))
-    .filter(({ start, end }) => start < end);
-
-  let signature;
-  let timer;
-  function refreshAnnouncements() {
-    clearTimeout(timer);
-    const now = Date.now();
-    const active = notices.filter(({ start, end }) => start <= now && now < end);
-    const nextSignature = active.map(({ index }) => index).join(',');
-    if (nextSignature !== signature) {
-      const focused = document.activeElement;
-      const [first, ...other] = active;
-      const primary = first ? makeAnnouncement(first.entry, true) : null;
-      primaryAnnouncement.replaceChildren(...(primary?.children ?? []));
-      announcementList.replaceChildren(...other.map(({ entry }) => makeAnnouncement(entry)));
-      moreAnnouncements.hidden = !other.length;
-      announcementRegion.hidden = !first;
-      signature = nextSignature;
-      if (!focused.isConnected || (moreAnnouncements.hidden && moreAnnouncements.contains(focused))) {
-        (primaryAnnouncement.querySelector('a') || document.querySelector('#hero-title')).focus();
-      }
-    }
-
-    const nextChange = Math.min(...notices.flatMap(({ start, end }) => [start, end]).filter(date => date > now));
-    if (Number.isFinite(nextChange)) timer = setTimeout(refreshAnnouncements, Math.min(nextChange - now, 2 ** 31 - 1));
-  }
-
-  refreshAnnouncements();
-  document.addEventListener('visibilitychange', refreshAnnouncements);
-  window.addEventListener('pageshow', refreshAnnouncements);
-}
-
-loadAnnouncements().catch(error => console.warn('Showing the default home care announcement.', error));
-
-const viewer = document.querySelector('#photo-viewer');
-const viewerTitle = viewer.querySelector('#photo-title');
-const viewerContent = viewer.querySelector('.photo-viewer-content');
-let photoLink;
-
-if (typeof viewer.showModal === 'function') {
-  document.querySelectorAll('[data-photo]').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      photoLink = link;
-      viewerTitle.textContent = link.closest('figure').querySelector('figcaption').textContent;
-
-      const status = document.createElement('p');
-      status.setAttribute('role', 'status');
-      status.textContent = 'Loading image…';
-      viewerContent.replaceChildren(status);
-      viewer.showModal();
-
-      const image = new Image();
-      image.alt = link.querySelector('img').alt;
-      image.addEventListener('load', () => status.replaceWith(image));
-      image.addEventListener('error', () => {
-        const fallback = document.createElement('a');
-        fallback.href = link.href;
-        fallback.textContent = 'Open the image directly';
-        status.replaceWith(fallback);
-      });
-      image.src = link.href;
-    });
-  });
-
-  viewer.addEventListener('close', () => {
-    viewerContent.replaceChildren();
-    photoLink?.focus({ preventScroll: true });
-  });
-}
+document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+const menu=document.querySelector('.menu');
+if(menu){menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false});document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})}
+const carousel=document.querySelector('[data-carousel]'),updates=document.querySelector('[data-updates]'),controls=document.querySelector('[data-controls]'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let entries=[],signature='',index=0,paused=motion.matches,interaction=false,expiryTimer,rotation,touchX;
+const strictDate=/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/;
+const time=(value,fallback)=>value==null?fallback:typeof value==='string'&&strictDate.test(value)?Date.parse(value):NaN;
+const safePath=p=>typeof p==='string'&&p.startsWith('/')&&!p.startsWith('//')&&!p.includes('\\');
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function slide(n){const article=el('article','feature-slide'),link=el('a','feature-visual'),image=el('img'),copy=el('div','feature-copy'),action=el('a','text-link',n.action+' →');link.href=n.href;image.src=n.image;image.alt=n.alt||'';image.loading='lazy';image.decoding='async';link.append(image);action.href=n.href;copy.append(el('span','eyebrow',n.category),el('h2','',n.title),el('p','',n.description),action);article.append(link,copy);return article}
+function items(){return carousel?Array.from(carousel.children):[]}
+function show(i){const slides=items();if(!slides.length)return;index=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.hidden=j!==index);controls?.querySelectorAll('[data-dots] button').forEach((b,j)=>b.setAttribute('aria-current',String(j===index)))}
+function schedule(){clearInterval(rotation);if(carousel&&items().length>1&&!paused&&!interaction&&!document.hidden&&!carousel.closest('section').contains(document.activeElement))rotation=setInterval(()=>show(index+1),8000)}
+function updatePause(){if(controls){const b=controls.querySelector('[data-pause]');b.textContent=paused?'Play':'Pause';b.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')}}
+function refresh(){clearTimeout(expiryTimer);const now=Date.now(),active=entries.filter(n=>n.start<=now&&now<n.end),sig=active.map(n=>n.id).join('|');if(sig!==signature){signature=sig;if(carousel){const region=carousel.closest('section'),hadFocus=region.contains(document.activeElement);carousel.replaceChildren(...active.map(slide));region.hidden=!active.length;const dots=controls.querySelector('[data-dots]');dots.replaceChildren(...active.map((n,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','Show '+n.title);b.addEventListener('click',()=>{show(i);schedule()});return b}));controls.hidden=active.length<=1;show(0);if(hadFocus){const next=active.length?region.querySelector('.feature-heading a'):document.querySelector('.quick a');next?.focus()}}if(updates){updates.replaceChildren(...active.map(slide));if(!active.length)updates.append(el('p','','No current updates.'))}}const next=Math.min(...entries.flatMap(n=>[n.start,n.end]).filter(t=>Number.isFinite(t)&&t>now));if(Number.isFinite(next))expiryTimer=setTimeout(refresh,Math.min(next-now,2147483647));schedule()}
+if(carousel||updates){fetch('/announcements.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Updates unavailable');return r.json()}).then(data=>{if(!Array.isArray(data))throw Error('Invalid updates');entries=data.filter(n=>n&&n.status==='published'&&typeof n.id==='string'&&typeof n.title==='string'&&safePath(n.href)&&safePath(n.image)).map(n=>({...n,start:time(n.startsAt,-Infinity),end:time(n.expiresAt,Infinity)})).filter(n=>n.start<n.end).sort((a,b)=>(b.priority||0)-(a.priority||0));signature=null;refresh()}).catch(()=>{});document.addEventListener('visibilitychange',()=>{if(signature!==null&&entries.length)refresh();schedule()});window.addEventListener('pageshow',()=>{if(entries.length)refresh()})}
+if(carousel&&controls){updatePause();controls.querySelector('[data-prev]').addEventListener('click',()=>{show(index-1);schedule()});controls.querySelector('[data-next]').addEventListener('click',()=>{show(index+1);schedule()});controls.querySelector('[data-pause]').addEventListener('click',()=>{paused=!paused;updatePause();schedule()});const region=carousel.closest('section');region.addEventListener('focusin',schedule);region.addEventListener('focusout',()=>setTimeout(schedule,0));region.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){interaction=true;schedule()}});region.addEventListener('pointerleave',()=>{interaction=false;schedule()});carousel.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;interaction=true;schedule()},{passive:true});carousel.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1));interaction=false;schedule()},{passive:true});carousel.addEventListener('touchcancel',()=>{interaction=false;schedule()},{passive:true});motion.addEventListener?.('change',()=>{if(motion.matches){paused=true;updatePause();schedule()}})}
