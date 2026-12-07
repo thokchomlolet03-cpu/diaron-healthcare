@@ -1,39 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#073d87" />
-  <meta name="description" content="DiaRon Healthcare in Mongshangei Awang Leikai, Imphal — Medicine, Orthopaedics and Dental care with convenient OPD timings." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073d87">
+  <meta name="description" content="DiaRon Healthcare in Mongshangei Awang Leikai, Imphal — Medicine, Orthopaedics and Dental care with convenient OPD timings.">
   <title>DiaRon Healthcare | Mongshangei Awang Leikai, Imphal</title>
-  <link rel="canonical" href="https://diaronhealthcare.com/" />
-  <link rel="icon" href="assets/diaron-logo.png" />
+  <link rel="canonical" href="https://www.diaronhealthcare.com/">
+  <link rel="icon" href="assets/diaron-wordmark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <style>
-    #home-care{scroll-margin-top:90px;background:#f5faff}
-    .homecare-layout{display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px}
-    .homecare-copy{flex:1 1 480px;min-width:0}
-    .homecare-title{color:#b91c1c}
-    .homecare-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:24px 0}
-    .homecare-service{padding:18px;background:#fff;border:1px solid #dbe8f4;border-radius:16px}
-    .homecare-service h3{font-size:1.05rem;margin:0 0 6px;color:#073d87}
-    .homecare-service p{margin:0;color:#60728a;font-size:.95rem}
-    .homecare-poster{flex:0 1 440px;min-width:0;margin:0}
-    .homecare-poster img{width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow)}
-    .homecare-poster[hidden]{display:none}
-    .homecare-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-    .homecare-note{font-size:.9rem;color:#60728a}
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
     "name": "DiaRon Healthcare",
-    "url": "https://diaronhealthcare.com/",
-    "telephone": "+91-76290-25611",
+    "url": "https://www.diaronhealthcare.com/",
+    "telephone": "+91-87873-07435",
     "email": "info@diaronhealthcare.com",
     "address": {
       "@type": "PostalAddress",
@@ -47,187 +33,293 @@
   }
   </script>
 </head>
-<body>
-  <header class="topbar" id="top">
-    <a class="brand" href="#top" aria-label="DiaRon Healthcare home">
-      <img src="assets/diaron-logo.png" alt="DiaRon Healthcare logo" />
-      <span>DiaRon Healthcare</span>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="#services">Services</a>
-      <a href="#home-care">Home Care</a>
-      <a href="#schedule">OPD Schedule</a>
-      <a href="#gallery">Clinic</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="button button-small" href="tel:+917629025611">Call clinic</a>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.8-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.8A2 2 0 0 1 5.7 3h3a2 2 0 0 1 2 1.7l.6 2.8a2 2 0 0 1-.5 2.1l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2.1-.5l2 .5a2 2 0 0 1 1.6 1.8Z"/></symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.1-4.8A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 12h8"/></symbol>
+      <symbol id="icon-medicine" viewBox="0 0 24 24"><path d="M4 3v7a5 5 0 0 0 10 0V3m-7 0H4m10 0h-3m-2 12v2a4 4 0 0 0 8 0v-2"/><circle cx="17" cy="12" r="3"/></symbol>
+      <symbol id="icon-bone" viewBox="0 0 24 24"><path d="m8 16 8-8a3 3 0 1 0 4.5-4.5A3 3 0 0 0 16 7l-9 9a3 3 0 0 0-3.5 4.5A3 3 0 0 0 8 16Z"/><path d="m16 8 1 1M7 15l1 1"/></symbol>
+      <symbol id="icon-dental" viewBox="0 0 24 24"><path d="M12 4.5c-2-1-4.3-2.5-6.4-.8-2.5 2-2 5-.8 7.7 1.2 3 .9 9.6 3.3 9.6 2.1 0 1.2-6.4 3.9-6.4s1.8 6.4 3.9 6.4c2.4 0 2.1-6.6 3.3-9.6 1.2-2.7 1.7-5.7-.8-7.7C16.3 2 14 3.5 12 4.5Zm0 0 2.5 1.3"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="announcements" id="announcements" role="region" aria-label="Clinic announcements" hidden>
+    <ul class="shell announcement-list"></ul>
+  </div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="DiaRon Healthcare home">
+        <img src="assets/diaron-wordmark.png" alt="" width="320" height="132">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#home-care">Home Care</a>
+        <a href="#schedule">OPD Schedule</a>
+        <a href="#outreach">Outreach</a>
+        <a href="#gallery">Our Clinic</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-compact" href="tel:+918787307435">
+        <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>Call clinic
+      </a>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-orb hero-orb-one"></div>
-      <div class="hero-orb hero-orb-two"></div>
-      <div class="hero-copy reveal">
-        <div class="eyebrow">Mongshangei Awang Leikai · Imphal</div>
-        <h1>Healthcare that feels <span>close to home.</span></h1>
-        <p class="lead">Medicine, orthopaedic and dental care for individuals and families — with clear OPD timings and a clinic you can reach easily.</p>
-        <div class="hero-actions">
-          <a class="button button-ghost" href="#home-care">Home Care Services</a>
-          <a class="button" href="tel:+917629025611">Call +91 76290 25611</a>
-          <a class="button button-ghost" target="_blank" rel="noopener" href="https://maps.app.goo.gl/t2eY4sTrG6dgpMnv7?g_st=ic">Get directions</a>
-        </div>
-        <div class="trust-row">
-          <div><strong>3</strong><span>Core departments</span></div>
-          <div><strong>7 days</strong><span>Weekly OPD availability</span></div>
-          <div><strong>Local</strong><span>Care in Imphal</span></div>
-        </div>
-      </div>
-
-      <div class="hero-media reveal delay-1">
-        <div class="hero-photo hero-photo-main"><img src="assets/clinic-dental.jpg" alt="Dental consultation at DiaRon Healthcare" /></div>
-        <div class="hero-photo hero-photo-small"><img src="assets/clinic-doctor.jpg" alt="Healthcare professional at DiaRon Healthcare" /></div>
-        <div class="hero-badge">
-          <span class="dot"></span>
-          <div><strong>Open for appointments</strong><small>Call for same-day availability</small></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="quick-strip" aria-label="Quick contact options">
-      <a href="tel:+917629025611"><span>☎</span><div><small>Call</small><strong>+91 76290 25611</strong></div></a>
-      <a target="_blank" rel="noopener" href="https://maps.app.goo.gl/t2eY4sTrG6dgpMnv7?g_st=ic"><span>⌖</span><div><small>Location</small><strong>Mongshangei Awang Leikai</strong></div></a>
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info%40diaronhealthcare.com" target="_blank" rel="noopener"><span>✉</span><div><small>Email</small><strong>info@diaronhealthcare.com</strong></div></a>
-    </section>
-
-    <section class="section" id="services">
-      <div class="section-heading reveal">
-        <div class="eyebrow dark">Care made simple</div>
-        <h2>Three departments, one trusted local clinic.</h2>
-        <p>Find the right starting point for common health concerns, musculoskeletal problems and oral care.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service-card reveal">
-          <div class="service-icon">✚</div>
-          <h3>Medicine</h3>
-          <p>General health consultations, evaluation of common illnesses and ongoing medical guidance.</p>
-          <a href="#schedule">View medicine OPD →</a>
-        </article>
-        <article class="service-card reveal delay-1">
-          <div class="service-icon">◉</div>
-          <h3>Orthopaedics</h3>
-          <p>Consultation for bone, joint, back, knee, shoulder and mobility-related concerns.</p>
-          <a href="#schedule">View orthopaedic OPD →</a>
-        </article>
-        <article class="service-card reveal delay-2">
-          <div class="service-icon">◒</div>
-          <h3>Dental</h3>
-          <p>Dental OPD, oral health check-ups and treatment planning in a dedicated clinical setup.</p>
-          <a href="#schedule">View dental OPD →</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="home-care" aria-labelledby="homecare-heading">
-      <div class="homecare-layout">
-        <div class="homecare-copy">
-          <div class="eyebrow dark">Available now</div>
-          <h2 class="homecare-title" id="homecare-heading">Home Care Services</h2>
-          <p class="lead">Quality healthcare and support in the comfort of your home.</p>
-          <div class="homecare-services">
-            <article class="homecare-service"><h3>Nursing Care at Home</h3><p>Wound care, injections, medication and vital monitoring.</p></article>
-            <article class="homecare-service"><h3>IV Therapy &amp; Injections</h3><p>As prescribed by your doctor.</p></article>
-            <article class="homecare-service"><h3>Sample Collection at Home</h3><p>Blood, urine and other diagnostic tests.</p></article>
-            <article class="homecare-service"><h3>Physiotherapy at Home</h3><p>Post-surgery, injury and mobility care.</p></article>
-            <article class="homecare-service"><h3>Elderly &amp; Chronic Care</h3><p>Long-term care for seniors and people with chronic conditions.</p></article>
-            <article class="homecare-service"><h3>Catheter (Indwelling) Care</h3><p>Placement and removal.</p></article>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-location"><span></span> Mongshangei Awang Leikai, Imphal</p>
+          <h1 id="hero-title">Healthcare that feels <em>close to home.</em></h1>
+          <p class="hero-description">Medicine, orthopaedics and dental care for individuals and families in Imphal, with home care services available by booking.</p>
+          <div class="actions">
+            <a class="button" href="tel:+918787307435">
+              <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>Book a clinic appointment
+            </a>
+            <a class="button button-outline" href="#schedule">View OPD schedule <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
-          <div class="homecare-actions">
-            <a class="button" href="tel:+918787307435">Home Care Booking: +91 87873 07435</a>
-            <a class="button button-ghost" href="https://wa.me/918787307435" target="_blank" rel="noopener">WhatsApp enquiries</a>
-          </div>
-          <p class="homecare-note">Please contact the clinic to confirm service availability and arrange your booking. Doctor home visits are not offered.</p>
         </div>
-        <figure class="homecare-poster" hidden>
-          <img src="assets/DiaRon_Home_Care_Red_Online.jpg" alt="DiaRon Healthcare Home Care Services available now. For booking and enquiries call +91 87873 07435." width="1054" height="1492" onload="this.parentElement.hidden=false" onerror="this.parentElement.hidden=true" />
+        <figure class="hero-media">
+          <img src="assets/camps/community-attendance-large.webp" srcset="assets/camps/community-attendance-small.webp 640w, assets/camps/community-attendance-large.webp 1280w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 760px) calc(100vw - 44px), (max-width: 1272px) 44vw, 565px" alt="Community members seated beneath a colourful canopy at a DiaRon free medical camp" width="1280" height="960" fetchpriority="high">
+          <figcaption><a href="#outreach">DiaRon free medical camp <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section schedule-section" id="schedule">
-      <div class="schedule-copy reveal">
-        <div class="eyebrow dark">Plan your visit</div>
-        <h2>OPD schedule</h2>
-        <p>These timings are based on DiaRon Healthcare’s current published clinic schedule. Calling before you travel is recommended, especially for “onwards” timings.</p>
-        <a class="button" href="tel:+917629025611">Confirm today’s availability</a>
+    <nav class="quick-contact shell" aria-label="Quick clinic links">
+      <a href="tel:+918787307435">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg></span>
+        <span><strong>Clinic appointments</strong><small>+91 87873 07435</small></span>
+      </a>
+      <a href="#schedule">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg></span>
+        <span><strong>OPD timings</strong><small>See hours by department</small></span>
+      </a>
+      <a href="https://maps.app.goo.gl/t2eY4sTrG6dgpMnv7?g_st=ic" target="_blank" rel="noopener">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg></span>
+        <span><strong>Get directions</strong><small>Mongshangei Awang Leikai</small></span>
+      </a>
+    </nav>
+
+    <section class="section shell" id="services" aria-labelledby="services-title">
+      <div class="section-heading">
+        <p class="eyebrow">Clinic services</p>
+        <h2 id="services-title">How we can help</h2>
+        <p>Explore our departments and find the right OPD for your visit.</p>
       </div>
-      <div class="schedule-panel reveal delay-1">
-        <div class="schedule-tabs" role="tablist" aria-label="OPD departments">
-          <button class="tab active" data-target="dental">Dental</button>
-          <button class="tab" data-target="medicine">Medicine</button>
-          <button class="tab" data-target="orthopaedics">Orthopaedics</button>
+      <div class="service-grid">
+        <article class="service-card">
+          <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#icon-medicine"/></svg></span>
+          <h3>Medicine</h3>
+          <p>General health consultations, evaluation of common illnesses and ongoing medical guidance.</p>
+          <a class="text-link" href="#medicine">Medicine OPD <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </article>
+        <article class="service-card">
+          <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bone"/></svg></span>
+          <h3>Orthopaedics</h3>
+          <p>Consultations for bone, joint, back, knee, shoulder and mobility-related concerns.</p>
+          <a class="text-link" href="#orthopaedics">Orthopaedics OPD <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </article>
+        <article class="service-card">
+          <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#icon-dental"/></svg></span>
+          <h3>Dental</h3>
+          <p>Dental OPD, oral health check-ups and treatment planning in a dedicated clinical setting.</p>
+          <a class="text-link" href="#dental">Dental OPD <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section home-care" id="home-care" aria-labelledby="homecare-heading">
+      <div class="shell homecare-layout">
+        <div>
+          <div class="section-heading">
+            <p class="eyebrow">Available now</p>
+            <h2 id="homecare-heading">Home Care Services</h2>
+            <p>Arrange nursing, physiotherapy and other support at home.</p>
+          </div>
+          <ul class="homecare-services">
+            <li><h3>Nursing care at home</h3><p>Wound care, injections, medication and vital monitoring.</p></li>
+            <li><h3>IV therapy and injections</h3><p>As prescribed by your doctor.</p></li>
+            <li><h3>Sample collection at home</h3><p>Blood, urine and other diagnostic samples.</p></li>
+            <li><h3>Physiotherapy at home</h3><p>Post-surgery, injury and mobility care.</p></li>
+            <li><h3>Elderly and chronic care</h3><p>Long-term support for seniors and people with chronic conditions.</p></li>
+            <li><h3>Indwelling catheter care</h3><p>Catheter placement and removal.</p></li>
+          </ul>
+          <div class="actions">
+            <a class="button" href="tel:+918787307435"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>Call to book home care</a>
+            <a class="button button-outline" href="https://wa.me/918787307435" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-message"/></svg>WhatsApp home care</a>
+          </div>
+          <p class="homecare-note">Home care bookings and enquiries <a href="tel:+918787307435">+91 87873 07435</a>. Call to confirm service availability. For a doctor consultation, book an OPD visit at the clinic.</p>
         </div>
-        <div class="schedule-content active" id="dental">
-          <div class="schedule-row"><span>Mon · Wed · Fri</span><strong>2:00 PM onwards</strong></div>
-          <div class="schedule-row"><span>Tue · Thu · Sat</span><strong>9:00 AM – 6:00 PM</strong></div>
-          <div class="schedule-row"><span>Sunday</span><strong>8:00 AM – 12:00 PM</strong></div>
+        <figure class="homecare-poster">
+          <a href="assets/DiaRon_Home_Care_Red_Online.jpg" aria-label="View the full-size DiaRon Home Care Services poster">
+            <img src="assets/DiaRon_Home_Care_Red_Online.jpg" alt="DiaRon Home Care Services poster. The six services and booking number are listed in this section." width="1054" height="1492" loading="lazy" decoding="async">
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section shell" id="schedule" aria-labelledby="schedule-heading">
+      <div class="section-heading heading-with-action">
+        <div>
+          <p class="eyebrow">Plan your visit</p>
+          <h2 id="schedule-heading">OPD schedule</h2>
+          <p>Call the clinic before travelling to confirm today’s availability.</p>
         </div>
-        <div class="schedule-content" id="medicine">
-          <div class="schedule-row"><span>Tue · Wed · Fri · Sat</span><strong>4:00 PM onwards</strong></div>
-          <div class="schedule-row"><span>Thursday</span><strong>4:00 PM onwards</strong></div>
-          <div class="schedule-row"><span>Sunday</span><strong>8:00 AM onwards</strong></div>
+        <a class="button button-outline" href="tel:+918787307435"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>Confirm today’s hours</a>
+      </div>
+      <div class="schedule-grid">
+        <div class="schedule-card" id="medicine">
+          <h3>Medicine</h3>
+          <dl>
+            <div><dt>Tue, Wed, Fri, Sat</dt><dd>4:00 PM onwards</dd></div>
+            <div><dt>Thursday</dt><dd>2:00 PM onwards</dd></div>
+            <div><dt>Sunday</dt><dd>9:00 AM onwards</dd></div>
+          </dl>
         </div>
-        <div class="schedule-content" id="orthopaedics">
-          <div class="schedule-row"><span>Tuesday</span><strong>4:00 PM onwards</strong></div>
-          <div class="schedule-row"><span>Thursday</span><strong>4:00 PM onwards</strong></div>
+        <div class="schedule-card" id="orthopaedics">
+          <h3>Orthopaedics</h3>
+          <dl>
+            <div><dt>Tuesday</dt><dd>4:00 PM onwards</dd></div>
+            <div><dt>Thursday</dt><dd>4:00 PM onwards</dd></div>
+          </dl>
+        </div>
+        <div class="schedule-card" id="dental">
+          <h3>Dental</h3>
+          <dl>
+            <div><dt>Mon, Wed, Fri</dt><dd>2:00 PM onwards</dd></div>
+            <div><dt>Tue, Thu, Sat</dt><dd>9:00 AM – 6:00 PM</dd></div>
+            <div><dt>Sunday</dt><dd>8:00 AM – 12:00 PM</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section class="section gallery-section" id="gallery">
-      <div class="section-heading reveal">
-        <div class="eyebrow dark">Inside DiaRon</div>
-        <h2>Real care. Real clinic.</h2>
-        <p>A glimpse of the team and facilities serving the local community.</p>
-      </div>
-      <div class="gallery-grid">
-        <figure class="gallery-card tall reveal"><img src="assets/clinic-dental.jpg" alt="Dental treatment area at DiaRon Healthcare" /><figcaption>Dental care at DiaRon Healthcare</figcaption></figure>
-        <figure class="gallery-card reveal delay-1"><img src="assets/clinic-doctor.jpg" alt="Clinician at DiaRon Healthcare" /><figcaption>Patient-ready clinical care</figcaption></figure>
-        <div class="gallery-quote reveal delay-2"><span>“</span><p>Complete care, one trusted clinic — designed to keep essential healthcare close to the community.</p></div>
+    <section class="section outreach" id="outreach" aria-labelledby="outreach-heading">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="outreach-heading">Community Outreach &amp; Free Medical Camps</h2>
+          <p>See community members and the DiaRon team during registration, examinations and consultations at our free medical camps.</p>
+        </div>
+        <div class="camp-grid">
+          <figure class="camp-photo">
+            <a href="assets/camps/camp-registration-large.webp">
+              <img src="assets/camps/camp-registration-small.webp" srcset="assets/camps/camp-registration-small.webp 640w, assets/camps/camp-registration-large.webp 1440w" sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 45vw, (max-width: 1272px) 31vw, 390px" width="1440" height="1080" alt="Volunteers speaking with attendees at the registration table under an outdoor canopy" loading="lazy" decoding="async">
+              <span class="visually-hidden">View larger photo</span>
+            </a>
+            <figcaption>Camp registration</figcaption>
+          </figure>
+          <figure class="camp-photo">
+            <a href="assets/camps/eye-examination-large.webp">
+              <img src="assets/camps/eye-examination-small.webp" srcset="assets/camps/eye-examination-small.webp 640w, assets/camps/eye-examination-large.webp 1440w" sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 45vw, (max-width: 1272px) 31vw, 390px" width="1440" height="1080" alt="An eye-care professional checking a seated patient’s eye with a handheld light" loading="lazy" decoding="async">
+              <span class="visually-hidden">View larger photo</span>
+            </a>
+            <figcaption>Eye examination</figcaption>
+          </figure>
+          <figure class="camp-photo">
+            <a href="assets/camps/dental-consultation-large.webp">
+              <img src="assets/camps/dental-consultation-small.webp" srcset="assets/camps/dental-consultation-small.webp 640w, assets/camps/dental-consultation-large.webp 1440w" sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 45vw, (max-width: 1272px) 31vw, 390px" width="1440" height="1080" alt="A dental professional examining a seated patient at the camp’s dental station" loading="lazy" decoding="async">
+              <span class="visually-hidden">View larger photo</span>
+            </a>
+            <figcaption>Dental consultation</figcaption>
+          </figure>
+        </div>
+        <details class="camp-more">
+          <summary>See more camp photos</summary>
+          <div class="camp-grid">
+            <figure class="camp-photo">
+              <a href="assets/camps/community-attendance-large.webp">
+                <img src="assets/camps/community-attendance-small.webp" srcset="assets/camps/community-attendance-small.webp 640w, assets/camps/community-attendance-large.webp 1280w" sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 45vw, (max-width: 1272px) 31vw, 390px" width="1280" height="960" alt="Community members seated in rows of red chairs beneath a colourful canopy" loading="lazy" decoding="async">
+                <span class="visually-hidden">View larger photo</span>
+              </a>
+              <figcaption>Community attendance</figcaption>
+            </figure>
+            <figure class="camp-photo">
+              <a href="assets/camps/eye-care-desk-large.webp">
+                <img src="assets/camps/eye-care-desk-small.webp" srcset="assets/camps/eye-care-desk-small.webp 640w, assets/camps/eye-care-desk-large.webp 1274w" sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 45vw, (max-width: 1272px) 31vw, 390px" width="1274" height="955" alt="An attendee speaking with two team members at the camp’s eye care desk" loading="lazy" decoding="async">
+                <span class="visually-hidden">View larger photo</span>
+              </a>
+              <figcaption>Eye care desk</figcaption>
+            </figure>
+            <figure class="camp-photo">
+              <a href="assets/camps/patient-assessment-large.webp">
+                <img src="assets/camps/patient-assessment-small.webp" srcset="assets/camps/patient-assessment-small.webp 480w, assets/camps/patient-assessment-large.webp 960w" sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 45vw, (max-width: 1272px) 31vw, 390px" width="960" height="1280" alt="A team member using a handheld device during an assessment with a seated attendee" loading="lazy" decoding="async">
+                <span class="visually-hidden">View larger photo</span>
+              </a>
+              <figcaption>Patient assessment</figcaption>
+            </figure>
+            <figure class="camp-photo">
+              <a href="assets/camps/dental-care-large.webp">
+                <img src="assets/camps/dental-care-small.webp" srcset="assets/camps/dental-care-small.webp 480w, assets/camps/dental-care-large.webp 1080w" sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 45vw, (max-width: 1272px) 31vw, 390px" width="1080" height="1440" alt="Two dental team members attending to a patient in a dental chair" loading="lazy" decoding="async">
+                <span class="visually-hidden">View larger photo</span>
+              </a>
+              <figcaption>Dental care</figcaption>
+            </figure>
+            <figure class="camp-photo">
+              <a href="assets/camps/medical-consultation-large.webp">
+                <img src="assets/camps/medical-consultation-small.webp" srcset="assets/camps/medical-consultation-small.webp 640w, assets/camps/medical-consultation-large.webp 1280w" sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 45vw, (max-width: 1272px) 31vw, 390px" width="1280" height="960" alt="Attendees and staff gathered around a consultation table in a sheltered area" loading="lazy" decoding="async">
+                <span class="visually-hidden">View larger photo</span>
+              </a>
+              <figcaption>Medical consultation</figcaption>
+            </figure>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section class="section location-section" id="contact">
-      <div class="location-card reveal">
-        <div class="eyebrow">Find us in Imphal</div>
-        <h2>DiaRon Healthcare</h2>
-        <p>Mongshangei Awang Leikai<br>Imphal, Manipur – 795003</p>
-        <div class="location-actions">
-          <a class="button button-light" target="_blank" rel="noopener" href="https://maps.app.goo.gl/t2eY4sTrG6dgpMnv7?g_st=ic">Open in Google Maps</a>
-          <a class="button button-outline-light" href="https://wa.me/917629025611?text=Hello%20DiaRon%20Healthcare%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">WhatsApp appointment</a>
+    <section class="section clinic-gallery" id="gallery" aria-labelledby="gallery-heading">
+      <div class="shell gallery-layout">
+        <div class="section-heading">
+          <p class="eyebrow">Our clinic</p>
+          <h2 id="gallery-heading">Inside DiaRon Healthcare</h2>
+          <p>See the clinic in Mongshangei Awang Leikai, Imphal.</p>
+          <a class="text-link" href="#contact">Find us <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
         </div>
-        <dl class="contact-list">
-          <div><dt>Phone</dt><dd><a href="tel:+917629025611">+91 76290 25611</a></dd></div>
-          <div><dt>Email</dt><dd><a href="https://mail.google.com/mail/?view=cm&fs=1&to=info%40diaronhealthcare.com" target="_blank" rel="noopener">info@diaronhealthcare.com</a></dd></div>
-          <div><dt>Instagram</dt><dd><a target="_blank" rel="noopener" href="https://www.instagram.com/diaron.795003/">@diaron.795003</a></dd></div>
-        </dl>
+        <div class="gallery-photos">
+          <figure><img src="assets/clinic-dental.webp" alt="A dental appointment at DiaRon Healthcare" width="280" height="350" loading="lazy"><figcaption>Dental care</figcaption></figure>
+          <figure><img src="assets/clinic-doctor.webp" alt="Clinician at a consultation desk at DiaRon Healthcare" width="280" height="350" loading="lazy"><figcaption>Clinic consultations</figcaption></figure>
+        </div>
       </div>
-      <div class="map-wrap reveal delay-1">
-        <iframe title="Map showing DiaRon Healthcare in Mongshangei Awang Leikai, Imphal" src="https://www.google.com/maps?q=DiaRon%20Healthcare%2C%20Mongshangei%20Awang%20Leikai%2C%20Imphal%2C%20Manipur%20795003&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <section class="section shell" id="contact" aria-labelledby="contact-heading">
+      <div class="visit-layout">
+        <div class="visit-copy">
+          <p class="eyebrow">Contact and directions</p>
+          <h2 id="contact-heading">Visit DiaRon Healthcare</h2>
+          <address>Mongshangei Awang Leikai<br>Imphal, Manipur 795003</address>
+          <dl class="contact-list">
+            <div><dt>Clinic phone</dt><dd><a href="tel:+918787307435">+91 87873 07435</a></dd></div>
+            <div><dt>Email</dt><dd><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40diaronhealthcare.com" target="_blank" rel="noopener">info@diaronhealthcare.com</a></dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/diaron.795003/" target="_blank" rel="noopener">@diaron.795003</a></dd></div>
+          </dl>
+          <div class="actions">
+            <a class="button button-light" href="https://maps.app.goo.gl/t2eY4sTrG6dgpMnv7?g_st=ic" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Open Google Maps</a>
+            <a class="button button-outline-light" href="https://wa.me/918787307435?text=Hello%20DiaRon%20Healthcare%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">WhatsApp clinic</a>
+          </div>
+        </div>
+        <iframe title="Map showing DiaRon Healthcare in Mongshangei Awang Leikai, Imphal" src="https://www.google.com/maps?q=DiaRon%20Healthcare%2C%20Mongshangei%20Awang%20Leikai%2C%20Imphal%2C%20Manipur%20795003&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-brand"><img src="assets/diaron-logo.png" alt="" /><div><strong>DiaRon Healthcare</strong><span>Healthier people. Brighter tomorrows.</span></div></div>
-    <p>© <span id="year"></span> DiaRon Healthcare. Information on this website is for clinic information and appointment planning.</p>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#top" aria-label="DiaRon Healthcare home"><img src="assets/diaron-wordmark.png" alt="" width="320" height="132"></a>
+      <p>© <span id="year">2026</span> DiaRon Healthcare</p>
+    </div>
   </footer>
 
-  <div class="mobile-actions" aria-label="Quick actions">
-    <a href="tel:+917629025611"><span>☎</span>Call</a>
-    <a target="_blank" rel="noopener" href="https://maps.app.goo.gl/t2eY4sTrG6dgpMnv7?g_st=ic"><span>⌖</span>Directions</a>
-    <a target="_blank" rel="noopener" href="https://wa.me/917629025611?text=Hello%20DiaRon%20Healthcare%2C%20I%20would%20like%20to%20book%20an%20appointment."><span>✦</span>Appointment</a>
-  </div>
-
-  <script src="script.js"></script>
+  <nav class="mobile-actions" aria-label="Quick appointment and directions">
+    <a href="tel:+918787307435"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>Call clinic</a>
+    <a href="https://maps.app.goo.gl/t2eY4sTrG6dgpMnv7?g_st=ic" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Directions</a>
+    <a href="https://wa.me/918787307435?text=Hello%20DiaRon%20Healthcare%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-message"/></svg>WhatsApp clinic</a>
+  </nav>
 </body>
 </html>
