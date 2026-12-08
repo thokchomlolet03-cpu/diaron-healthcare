@@ -18,5 +18,4 @@
 
 /* Responsive branded home-care promotional illustration. */
 .service-media img[src*="home-care-branded"],.feature-visual img[src*="home-care-branded"],.detail-hero img[src*="home-care-branded"]{object-position:center 45%}
-.service-media:has(img[src*="home-care-branded"])::after,.feature-visual:has(img[src*="home-care-branded"])::after,.detail-hero:has(img[src*="home-care-branded"])::after{content:"Illustrative image";position:absolute;right:5px;bottom:5px;padding:3px 6px;border-radius:4px;background:#10294acc;color:#fff;font-size:.65rem;line-height:1.25;pointer-events:none}
 .service-media:has(img[src*="home-care-branded"]),.feature-visual:has(img[src*="home-care-branded"]),.detail-hero:has(img[src*="home-care-branded"]){position:relative}
