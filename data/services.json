@@ -42,11 +42,12 @@
     {
       "slug": "home-care",
       "title": "Home care",
-      "photo": "assets/services/home-care-photo-hq.webp",
-      "alt": "Representative photo of a nurse checking an elderly woman's blood pressure at home",
+      "photo": "assets/services/home-care-branded-640.webp",
+      "alt": "AI-generated illustrative image of a nurse wearing DiaRon Healthcare Services branding and checking an elderly woman's blood pressure at home",
       "desc": "Nursing, physiotherapy and other support at home.",
       "label": "Healthcare support at home",
-      "message": "I would like to enquire about home care services."
+      "message": "I would like to enquire about home care services.",
+      "photoLarge": "assets/services/home-care-branded-1280.webp"
     }
   ],
   "homeServices": [

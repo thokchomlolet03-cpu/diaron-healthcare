@@ -4,14 +4,15 @@
     "category": "New service",
     "title": "Home Care Services",
     "description": "Nursing, physiotherapy and support in the comfort of your home.",
-    "image": "/assets/services/home-care-photo-hq.webp",
-    "alt": "Representative photo of a nurse checking an elderly woman's blood pressure at home",
+    "image": "/assets/services/home-care-branded-640.webp",
+    "alt": "AI-generated illustrative image of a nurse wearing DiaRon Healthcare Services branding and checking an elderly woman's blood pressure at home",
     "href": "/services/home-care/",
     "action": "Explore home care",
     "status": "published",
     "priority": 100,
     "startsAt": null,
-    "expiresAt": null
+    "expiresAt": null,
+    "imageLarge": "/assets/services/home-care-branded-1280.webp"
   },
   {
     "id": "medical-camp",

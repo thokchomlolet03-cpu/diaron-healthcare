@@ -15,3 +15,8 @@
 .service-media img[src*="dental-care-"],.feature-visual img[src*="dental-care-"],.detail-hero img[src*="dental-care-"]{object-position:center 48%}
 .service-media img[src*="home-care-photo"],.feature-visual img[src*="home-care-photo"],.detail-hero img[src*="home-care-photo"]{object-position:center 45%}
 @media(max-width:350px){.dock a{font-size:.82rem;padding:10px 12px}.dock{gap:6px;right:8px;max-width:calc(100% - 16px)}}
+
+/* Responsive branded home-care promotional illustration. */
+.service-media img[src*="home-care-branded"],.feature-visual img[src*="home-care-branded"],.detail-hero img[src*="home-care-branded"]{object-position:center 45%}
+.service-media:has(img[src*="home-care-branded"])::after,.feature-visual:has(img[src*="home-care-branded"])::after,.detail-hero:has(img[src*="home-care-branded"])::after{content:"Illustrative image";position:absolute;right:5px;bottom:5px;padding:3px 6px;border-radius:4px;background:#10294acc;color:#fff;font-size:.65rem;line-height:1.25;pointer-events:none}
+.service-media:has(img[src*="home-care-branded"]),.feature-visual:has(img[src*="home-care-branded"]),.detail-hero:has(img[src*="home-care-branded"]){position:relative}
