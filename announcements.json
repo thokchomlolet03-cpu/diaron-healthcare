@@ -1,5 +1,20 @@
 [
   {
+    "id": "calendar-2027",
+    "category": "Free download",
+    "title": "2027 Manipur wall calendar",
+    "description": "Plan your year with Manipur’s festivals and holidays on one printable page.",
+    "image": "/calendar-2027/calendar-640.webp",
+    "imageLarge": "/calendar-2027/calendar-1280.webp",
+    "alt": "DiaRon’s 2027 calendar with an AI-generated illustration of a home care visit",
+    "href": "/calendar-2027/",
+    "action": "Get the calendar",
+    "status": "published",
+    "priority": 110,
+    "startsAt": null,
+    "expiresAt": "2028-01-01T00:00:00+05:30"
+  },
+  {
     "id": "home-care",
     "category": "New service",
     "title": "Home Care Services",

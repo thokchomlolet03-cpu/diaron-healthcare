@@ -1,0 +1,16 @@
+.calendar-page { padding-block: 12px 44px; }
+.calendar-layout { display: grid; gap: 28px; align-items: start; }
+.calendar-intro, .holiday-index { display: grid; gap: 14px; }
+.calendar-intro .eyebrow { color: #075969; }
+.calendar-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.calendar-size, .holiday-index p { font-size: .94rem; }
+.poster { max-width: 480px; margin-inline: auto; box-shadow: 0 5px 26px #10294a21; }
+.holiday-index details { border-bottom: 1px solid var(--line); }
+.holiday-index summary { padding: 10px 0; cursor: pointer; font-weight: 650; color: var(--blue); }
+.holiday-index dl div { display: flex; gap: 12px; padding-block: 7px; }
+.holiday-index dt { min-width: 58px; font-weight: 650; }
+.holiday-index small { display: block; color: var(--slate); }
+@media (min-width: 760px) {
+  .calendar-layout { grid-template-columns: 1.05fr 1fr; column-gap: 6%; }
+  .poster { grid-column: 2; grid-row: 1 / 3; }
+}
