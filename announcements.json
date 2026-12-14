@@ -1,5 +1,19 @@
 [
   {
+    "id": "obstetrics-gynecology",
+    "category": "New OPD service",
+    "title": "Obstetrics & Gynecology OPD",
+    "description": "Every Wednesday and Saturday from 11:00 AM at DiaRon Healthcare, Imphal.",
+    "image": "/assets/services/obstetrics-gynecology-opd.webp",
+    "alt": "DiaRon Obstetrics and Gynecology OPD announcement",
+    "href": "/opd/#obstetrics-gynecology",
+    "action": "View OPD and book",
+    "status": "published",
+    "priority": 120,
+    "startsAt": null,
+    "expiresAt": null
+  },
+  {
     "id": "calendar-2027",
     "category": "Free download",
     "title": "2027 Manipur wall calendar",
