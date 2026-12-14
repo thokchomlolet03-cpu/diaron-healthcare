@@ -1,5 +1,19 @@
 [
   {
+    "id": "obgyn-opd",
+    "category": "New service",
+    "title": "Obstetrics & Gynaecology OPD",
+    "description": "Compassionate care for women at every stage of life. Every Wednesday and Saturday, 11:00 AM onwards.",
+    "image": "/assets/services/obstetrics-gynaecology-photo.webp",
+    "alt": "Promotional visual of a doctor in consultation with a pregnant woman",
+    "href": "/services/obstetrics-gynaecology/",
+    "action": "See OPD details",
+    "status": "published",
+    "priority": 120,
+    "startsAt": null,
+    "expiresAt": null
+  },
+  {
     "id": "calendar-2027",
     "category": "Free download",
     "title": "2027 Manipur wall calendar",
