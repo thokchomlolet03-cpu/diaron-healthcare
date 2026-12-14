@@ -35,6 +35,20 @@
       ]
     },
     {
+      "slug": "obstetrics-gynaecology",
+      "title": "Obstetrics & Gynaecology",
+      "slots": [
+        [
+          "Wednesday",
+          "11:00 AM onwards"
+        ],
+        [
+          "Saturday",
+          "11:00 AM onwards"
+        ]
+      ]
+    },
+    {
       "slug": "dental",
       "title": "Dental",
       "slots": [

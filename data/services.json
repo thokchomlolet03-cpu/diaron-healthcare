@@ -40,6 +40,19 @@
       "message": "I would like to enquire about an orthopaedic consultation."
     },
     {
+      "slug": "obstetrics-gynaecology",
+      "title": "Obstetrics & Gynaecology",
+      "photo": "assets/services/obstetrics-gynaecology-photo.webp",
+      "alt": "Promotional visual of a doctor in consultation with a pregnant woman",
+      "desc": "Compassionate care for women at every stage of life.",
+      "label": "Care for women at every stage of life",
+      "details": [
+        "Pregnancy care consultations",
+        "Consultations for gynaecological concerns"
+      ],
+      "message": "I would like to enquire about an obstetrics and gynaecology consultation."
+    },
+    {
       "slug": "home-care",
       "title": "Home care",
       "photo": "assets/services/home-care-branded-640.webp",
