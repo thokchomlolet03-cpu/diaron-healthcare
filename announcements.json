@@ -2,16 +2,17 @@
   {
     "id": "obstetrics-gynecology",
     "category": "New OPD service",
-    "title": "Obstetrics & Gynecology OPD",
-    "description": "Every Wednesday and Saturday from 11:00 AM at DiaRon Healthcare, Imphal.",
-    "image": "/assets/services/obstetrics-gynecology-opd.webp",
-    "alt": "DiaRon Obstetrics and Gynecology OPD announcement",
+    "title": "Obstetrics & Gynaecology OPD",
+    "description": "Appointments are available on Wednesdays and Saturdays from 11:00 AM.",
+    "image": "/assets/services/gynaecology-consultation-640.webp",
+    "alt": "A doctor speaking with a pregnant patient wearing a striped Meitei phanek",
     "href": "/opd/#obstetrics-gynecology",
-    "action": "View OPD and book",
+    "action": "View timings and book",
     "status": "published",
     "priority": 120,
     "startsAt": null,
-    "expiresAt": null
+    "expiresAt": null,
+    "imageLarge": "/assets/services/gynaecology-consultation-1280.webp"
   },
   {
     "id": "calendar-2027",
